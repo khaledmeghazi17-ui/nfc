@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>الأستاذ الموثق بالمسعود أحمد | مكتب عمومي للتوثيق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: rgba(24, 28, 38, 0.78);
+      --card-hover: rgba(34, 40, 54, 0.92);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fa;
+      --muted: #9aa4b2;
+      --accent: #d4a353;
+      --accent-soft: rgba(212, 163, 83, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Cairo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, var(--accent-soft) 0%, transparent 58%),
+        radial-gradient(circle at 10% 95%, rgba(255, 255, 255, 0.04) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 26px 16px 46px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 26px;
+      padding: 28px 20px 22px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .qr-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(160deg, var(--accent), rgba(255, 255, 255, 0.12));
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #171b24;
+      display: block;
+    }
+
+    .name-ar {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .name-fr {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .top-icons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .top-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-icon:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .top-icon svg { width: 20px; height: 20px; }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .link-btn:hover { background: var(--card-hover); border-color: rgba(212, 163, 83, 0.45); }
+    .link-btn:active { transform: scale(0.98); }
+
+    .link-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .link-icon svg { width: 20px; height: 20px; }
+
+    .link-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .link-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transform: rotate(180deg);
+    }
+
+    .save-btn {
+      margin-top: 4px;
+      background: linear-gradient(135deg, #d4a353, #f0c97a);
+      color: #0b0d12;
+      border: none;
+      border-radius: 20px;
+      padding: 15px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 163, 83, 0.25);
+    }
+
+    .save-btn:active { transform: scale(0.98); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .qr-modal.open { display: flex; }
+
+    .qr-sheet {
+      background: #141822;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+    }
+
+    .qr-sheet img {
+      width: 210px;
+      height: 210px;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 16px;
+      margin: 14px auto;
+      display: block;
+    }
+
+    .qr-close {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #0b0d12;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="profile-card">
+      <button type="button" class="qr-btn" onclick="openQr()" title="مشاركة عبر QR">QR</button>
+      <div class="avatar-ring">
+        <img id="avatarImg" class="avatar-img" src="" alt="الأستاذ الموثق بالمسعود أحمد">
+      </div>
+      <h1 id="nameAr" class="name-ar"></h1>
+      <p id="nameFr" class="name-fr"></p>
+      <div id="topIcons" class="top-icons"></div>
+    </section>
+
+    <section id="linksList" class="links-list"></section>
+
+    <button type="button" class="save-btn" onclick="downloadVCard()">حفظ معلومات المكتب في الهاتف</button>
+    <div class="footer">مكتب عمومي للتوثيق • ورقلة</div>
+  </div>
+
+  <div id="qrModal" class="qr-modal" onclick="if(event.target===this) closeQr()">
+    <div class="qr-sheet">
+      <h3 style="font-size:1rem;">امسح الرمز لفتح بطاقة المكتب</h3>
+      <img id="qrImg" src="" alt="QR Code">
+      <button type="button" class="qr-close" onclick="closeQr()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       عدّل الروابط الناقصة هنا فقط (أي رابط تتركه فارغاً "" يختفي)
+       ============================================================ */
+    const CONFIG = {
+      nameAr: "الأستاذ الموثق بالمسعود أحمد ⚖️",
+      nameFr: "Maître Notaire BELMESSAOUD Ahmed — مكتب عمومي للتوثيق",
+      avatarUrl: "",
+      publicPageUrl: "https://khaledmeghazi17-ui.github.io/nfc/",
+
+      phone: "+213665233167",
+      whatsapp: "213665233167",
+      whatsappMsg: "السلام عليكم، أرغب في الاستفسار حول خدمة توثيق.",
+
+      instagram: "https://instagram.com/notaire.belmessaoud.ahmed",
+      tiktok: "",
+      facebook: "",
+      linkedin: "",
+
+      mapsUrl: "https://maps.google.com/?q=31.9527,5.3250",
+      mapsSubtitle: "على الطريق الولائي رقم 203، ورقلة",
+      googleAvisUrl: "",
+
+      officeEmail: "notaire.belmessaoud.ahmed@gmail.com",
+      notaryEmail: "notaire.belmessaoud.ahmed@hotmail.com",
+
+      vcfFileName: "Notaire_Belmessaoud_Ahmed.vcf"
+    };
+
+    const ICONS = {
+      instagram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.9 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8z"/></svg>`,
+      whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2.89-2.89c.34 0 .67.06.98.17V9.43a6.34 6.34 0 1 0 5.36 6.26V8.69a8.18 8.18 0 0 0 4.77 1.52V6.77c-.34 0-.68-.03-1-.08z"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.29-.04-1.3-.12-2.47-.12-2.45 0-4.12 1.49-4.12 4.24v2.36H7.44v3.2h2.76V22h3.3z"/></svg>`,
+      maps: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>`,
+      phone: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>`,
+      mail: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>`,
+      linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 14v-7H7v7h2.5zM8.25 8.9a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM17 17v-3.9c0-2.1-1.12-3.1-2.62-3.1-1.2 0-1.74.66-2.04 1.13V10H9.9v7h2.44v-3.7c0-.98.18-1.93 1.4-1.93 1.2 0 1.22 1.12 1.22 2V17H17z"/></svg>`,
+      chevron: `<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>`
+    };
+
+    const waUrl = CONFIG.whatsapp
+      ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`
+      : "";
+
+    const fallbackAvatar = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+        <rect width="180" height="180" rx="90" fill="#1b202c"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#d4a353" font-family="Cairo, Arial" font-size="68" font-weight="800">⚖</text>
+      </svg>`
+    );
+
+    document.getElementById("nameAr").textContent = CONFIG.nameAr;
+    document.getElementById("nameFr").textContent = CONFIG.nameFr;
+    document.getElementById("avatarImg").src = CONFIG.avatarUrl || fallbackAvatar;
+
+    const topSocials = [
+      { url: CONFIG.instagram, icon: ICONS.instagram, label: "Instagram" },
+      { url: waUrl, icon: ICONS.whatsapp, label: "WhatsApp" },
+      { url: CONFIG.tiktok, icon: ICONS.tiktok, label: "TikTok" },
+      { url: CONFIG.facebook, icon: ICONS.facebook, label: "Facebook" }
+    ].filter((s) => s.url);
+
+    document.getElementById("topIcons").innerHTML = topSocials.map((s) => `
+      <a class="top-icon" href="${s.url}" target="_blank" rel="noopener" title="${s.label}">${s.icon}</a>
+    `).join("");
+
+    const buttons = [
+      { title: "Instagram", sub: "", url: CONFIG.instagram, icon: ICONS.instagram, color: "#e1306c" },
+      { title: "WhatsApp", sub: CONFIG.phone, url: waUrl, icon: ICONS.whatsapp, color: "#25d366" },
+      { title: "TikTok", sub: "", url: CONFIG.tiktok, icon: ICONS.tiktok, color: "#ff0050" },
+      { title: "Facebook", sub: "", url: CONFIG.facebook, icon: ICONS.facebook, color: "#1877f2" },
+      { title: "Maps", sub: CONFIG.mapsSubtitle, url: CONFIG.mapsUrl, icon: ICONS.maps, color: "#ff453a" },
+      { title: "Google Avis", sub: "قيّم خدمات المكتب على Google", url: CONFIG.googleAvisUrl, icon: ICONS.star, color: "#f5c518" },
+      { title: "هاتف الأستاذ", sub: CONFIG.phone, url: CONFIG.phone ? `tel:${CONFIG.phone}` : "", icon: ICONS.phone, color: "#22c55e" },
+      { title: "بريد المكتب", sub: CONFIG.officeEmail, url: CONFIG.officeEmail ? `mailto:${CONFIG.officeEmail}` : "", icon: ICONS.mail, color: "#d4a353" },
+      { title: "بريد الأستاذ", sub: CONFIG.notaryEmail, url: CONFIG.notaryEmail ? `mailto:${CONFIG.notaryEmail}` : "", icon: ICONS.mail, color: "#60a5fa" },
+      { title: "LinkedIn", sub: "", url: CONFIG.linkedin, icon: ICONS.linkedin, color: "#0a66c2" }
+    ].filter((b) => b.url);
+
+    document.getElementById("linksList").innerHTML = buttons.map((b) => `
+      <a class="link-btn" href="${b.url}" ${b.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>
+        <div class="link-main">
+          <div class="link-icon" style="color:${b.color};">${b.icon}</div>
+          <div class="link-text">
+            <span class="link-title">${b.title}</span>
+            ${b.sub ? `<span class="link-sub" dir="auto">${b.sub}</span>` : ""}
+          </div>
+        </div>
+        ${ICONS.chevron}
+      </a>
+    `).join("");
+
+    document.getElementById("qrImg").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=${encodeURIComponent(CONFIG.publicPageUrl)}`;
+
+    function openQr() { document.getElementById("qrModal").classList.add("open"); }
+    function closeQr() { document.getElementById("qrModal").classList.remove("open"); }
+
+    function downloadVCard() {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:بلمسعود;أحمد;;الأستاذ الموثق;",
+        `FN:${CONFIG.nameAr}`,
+        "ORG:مكتب عمومي للتوثيق",
+        `TEL;TYPE=CELL,VOICE:${CONFIG.phone}`,
+        CONFIG.officeEmail ? `EMAIL;TYPE=WORK:${CONFIG.officeEmail}` : "",
+        CONFIG.mapsSubtitle ? `ADR;TYPE=WORK:;;${CONFIG.mapsSubtitle};ورقلة;;;الجزائر` : "",
+        `URL:${CONFIG.publicPageUrl}`,
+        "END:VCARD"
+      ].filter(Boolean).join("\r\n");
+
+      const blob = new Blob([lines], { type: "text/vcard;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = CONFIG.vcfFileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>
